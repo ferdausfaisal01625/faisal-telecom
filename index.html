@@ -1,479 +1,242 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b35">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1528">
 <title>FAISAL TELECOM</title>
 
 <style>
 :root{
---navy:#101b35;
---gold:#f5bd45;
---bg:#f3f6fb;
---card:#fff;
---text:#172033;
---muted:#738096;
---line:#e5eaf2;
---green:#138a55;
+ --bg:#0b1528;--card:#142238;--card2:#0c1729;
+ --text:#edf3ff;--muted:#a9b6ca;--line:#293b58;
+ --gold:#f5bd45;--input:#0b1628;
 }
-
 *{box-sizing:border-box}
-
-body{
-margin:0;
-background:var(--bg);
-color:var(--text);
-font-family:Arial,"Noto Sans Bengali",sans-serif;
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif}
+body.light{
+ --bg:#f2f5fa;--card:#fff;--card2:#f5f7fb;
+ --text:#18243a;--muted:#66758d;--line:#dce3ee;--input:#fff;
 }
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,#aebed5,#344d72)}
+.top{max-width:1180px;margin:auto;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:48px;height:48px;border-radius:13px;background:var(--gold);display:grid;place-items:center;color:#142238;font-size:21px;font-weight:900}
+.logo-title{font-size:18px;font-weight:900;color:white}
+.logo-sub{font-size:11px;color:#e3eaf5}
+.header-actions{display:flex;gap:7px}
+.header-btn{width:45px;height:45px;border:1px solid #ffffff65;border-radius:12px;color:white;background:#ffffff16;font-size:20px}
 
-header{
-background:linear-gradient(125deg,var(--navy),#20375f);
-color:#fff;
-position:sticky;
-top:0;
-z-index:5;
-}
-
-.top{
-max-width:1180px;
-margin:auto;
-padding:15px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-}
-
-.logo{
-display:flex;
-align-items:center;
-gap:10px;
-}
-
-.logo-mark{
-width:42px;
-height:42px;
-border-radius:12px;
-background:var(--gold);
-color:var(--navy);
-display:grid;
-place-items:center;
-font-weight:900;
-}
-
-.brand-name{
-font-size:20px;
-font-weight:900;
-}
-
-.tagline{
-font-size:11px;
-color:#c7d2e4;
-}
-
-.actions{
-display:flex;
-gap:7px;
-}
-
-.icon-btn{
-background:#ffffff15;
-color:white;
-border:1px solid #ffffff55;
-border-radius:9px;
-padding:9px 12px;
-font-size:18px;
-}
-
+/* MOVING WELCOME BAR */
 .offer{
-background:var(--gold);
-color:#172033;
-padding:9px;
-text-align:center;
-font-weight:bold;
-font-size:12px;
+ overflow:hidden;white-space:nowrap;
+ background:var(--gold);color:#17243b;
+ padding:12px 0;font-weight:900;
+}
+.offer-track{
+ display:inline-flex;width:max-content;
+ animation:welcomeMove 24s linear infinite;
+}
+.offer-track span{padding-right:55px}
+.offer:hover .offer-track{animation-play-state:paused}
+@keyframes welcomeMove{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
 }
 
-main{
-max-width:1180px;
-margin:18px auto;
-padding:0 14px;
-}
-
-.panel{
-background:var(--card);
-border:1px solid var(--line);
-border-radius:15px;
-padding:15px;
-margin-bottom:14px;
-box-shadow:0 7px 22px #14274812;
-}
-
-.section-head{
-display:flex;
-justify-content:space-between;
-gap:8px;
-margin-bottom:12px;
-}
-
-.section-head h2{
-font-size:15px;
-margin:0;
-color:var(--navy);
-}
-
-.section-head span{
-font-size:11px;
-color:var(--muted);
-}
-
-.brands{
-display:flex;
-flex-wrap:wrap;
-gap:7px;
-}
-
-.brand-btn{
-border:1px solid var(--line);
-background:#f8faff;
-border-radius:8px;
-padding:8px 10px;
-font-size:12px;
-font-weight:bold;
-color:#34415a;
-}
-
-.brand-btn.active{
-background:var(--navy);
-color:white;
-}
-
-.search-row{
-display:flex;
-gap:8px;
-}
-
-.search{
-width:100%;
-min-width:0;
-padding:12px;
-border:1px solid var(--line);
-border-radius:10px;
-font-size:14px;
-}
-
-.clear,.secondary{
-border:0;
-border-radius:9px;
-padding:0 14px;
-background:#edf1f7;
-color:#34415a;
-font-weight:bold;
-}
-
-.table-wrap{
-overflow:hidden;
-border:1px solid var(--line);
-border-radius:10px;
-}
-
-table{
-width:100%;
-table-layout:fixed;
-border-collapse:collapse;
-}
-
-th{
-background:#f1f4f9;
-color:#53627a;
-text-align:left;
-font-size:12px;
-padding:12px 8px;
-}
-
-td{
-border-top:1px solid var(--line);
-padding:12px 8px;
-font-size:12px;
-overflow-wrap:anywhere;
-}
-
+main{max-width:1180px;margin:17px auto;padding:0 12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px;margin-bottom:14px}
+.search-row{display:flex;gap:8px}
+.search{width:100%;min-width:0;padding:13px;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:12px;outline:none}
+.clear-btn,.secondary-btn{border:0;border-radius:10px;padding:0 15px;background:#edf1f7;color:#26354e;font-weight:800}
+.panel-title{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}
+.panel-title h2{font-size:17px;margin:0}
+.panel-title span{color:var(--muted);font-size:12px}
+.brands{display:flex;flex-wrap:wrap;gap:8px}
+.brand-btn{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--text);font-weight:800;font-size:13px}
+.brand-btn.active{background:var(--gold);color:#18243a;border-color:var(--gold)}
+.table-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{background:#1d304e;color:#dce7f8;padding:12px 7px;text-align:left;font-size:12px}
+td{padding:11px 7px;border-top:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}
 th:first-child,td:first-child{width:34%}
 th:nth-child(2),td:nth-child(2){width:43%}
 th:last-child,td:last-child{width:23%}
+.model-name{font-weight:900;font-size:13px}
+.model-brand{color:var(--muted);font-size:10px;margin-top:4px}
+.price-line{display:block;margin-bottom:5px}
+.price-tag{display:inline-block;background:#263c5c;color:#e4edfb;border-radius:5px;padding:4px 5px;margin-right:3px;font-size:10px}
+.box-tag{display:inline-block;background:#263c5c;color:#e4edfb;padding:5px 6px;border-radius:6px;margin:2px;font-size:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 10px}
 
-.model{font-weight:800}
-
-.price-line{
-display:block;
-margin:0 0 6px;
+/* MODAL LAYOUT */
+.backdrop{
+ display:none;position:fixed;inset:0;z-index:20;
+ background:#020817d9;
+ padding:8px;
 }
-
-.price-tag{
-display:inline-block;
-background:#edf2fa;
-color:#40516d;
-border-radius:5px;
-padding:3px 5px;
-font-size:10px;
-margin-right:4px;
+.backdrop.show{
+ display:flex;
+ align-items:center;
+ justify-content:center;
 }
-
-.pill{
-display:inline-block;
-background:#e9f0ff;
-color:#285bb1;
-border-radius:6px;
-padding:4px 6px;
-font-size:10px;
-margin:0 3px 4px 0;
-}
-
-footer{
-text-align:center;
-color:#8792a4;
-font-size:11px;
-padding:20px;
-}
-
-.modal-backdrop{
-display:none;
-position:fixed;
-inset:0;
-background:#071225bb;
-z-index:20;
-overflow:auto;
-padding:14px;
-}
-
-.modal-backdrop.show{
-display:flex;
-align-items:flex-start;
-justify-content:center;
-}
-
 .modal{
-background:var(--card);
-color:var(--text);
-width:min(680px,100%);
-margin:auto;
-border-radius:15px;
-padding:17px;
+ width:min(850px,100%);
+ height:min(96dvh,900px);
+ display:flex;
+ flex-direction:column;
+ min-height:0;
+ background:var(--card);
+ color:var(--text);
+ border:1px solid var(--line);
+ border-radius:16px;
+ overflow:hidden;
 }
-
 .modal-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:14px;
+ flex:0 0 auto;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:11px 15px;border-bottom:1px solid var(--line);
+ background:var(--card);
+}
+.modal-head h2{margin:0;font-size:18px}
+.close{background:transparent;border:0;color:var(--text);font-size:27px}
+
+/* IMPORTANT: only this middle area scrolls */
+.modal-body{
+ flex:1 1 auto;
+ min-height:0;
+ padding:10px;
+ overflow-y:auto;
+ overflow-x:hidden;
+ overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;
 }
 
-.modal-head h2{
-font-size:18px;
-margin:0;
+/* Fixed bottom buttons */
+.form-footer{
+ flex:0 0 auto;
+ display:flex;
+ justify-content:flex-end;
+ gap:8px;
+ padding:10px 11px;
+ border-top:1px solid var(--line);
+ background:var(--card);
+ padding-bottom:max(10px,env(safe-area-inset-bottom));
+ z-index:2;
 }
+.save-btn{border:0;background:var(--gold);color:#18243a;border-radius:9px;padding:11px 17px;font-weight:900}
+.cancel-btn{border:0;background:#e7edf7;color:#24334c;border-radius:9px;padding:11px 15px;font-weight:900}
+.save-btn:disabled{opacity:.5}
 
-.close{
-border:0;
-background:transparent;
-font-size:25px;
-color:var(--text);
-}
-
-.field{
-display:flex;
-flex-direction:column;
-gap:6px;
-margin:10px 0;
-}
-
-.field label{
-font-size:12px;
-color:var(--muted);
-font-weight:bold;
-}
-
+.field{min-width:0}
+.field label{display:block;color:var(--muted);font-size:11px;font-weight:800;margin-bottom:4px}
 .field input,.field select,.field textarea{
-width:100%;
-padding:11px;
-border:1px solid var(--line);
-border-radius:8px;
-background:var(--bg);
-color:var(--text);
-font-size:14px;
+ width:100%;min-width:0;border:1px solid var(--line);
+ border-radius:8px;padding:8px;background:var(--input);
+ color:var(--text);outline:none;font-size:13px;
 }
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field textarea{min-height:43px;resize:vertical}
 
-.field textarea{min-height:70px}
-
-.primary{
-background:var(--navy);
-color:white;
-border:0;
-border-radius:8px;
-padding:11px 15px;
-font-weight:bold;
+/* BRAND SELECTOR - same button layout */
+.section-box{border:1px solid var(--line);border-radius:12px;padding:9px;margin-bottom:9px}
+.section-title{font-size:14px;font-weight:900;margin:0 0 8px}
+.modal-brands{display:flex;flex-wrap:wrap;gap:7px}
+.modal-brand{
+ border:1px solid var(--line);background:var(--card2);
+ color:var(--text);border-radius:10px;padding:9px 11px;
+ font-size:12px;font-weight:800;
 }
+.modal-brand.active{background:var(--gold);color:#17243b;border-color:var(--gold)}
+.model-field{margin:8px 0 10px}
 
-.toolbar{
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-margin-bottom:12px;
+/* ANDROID PRICE ROWS */
+.android-row{
+ border:1px solid var(--line);background:var(--card2);
+ border-radius:10px;padding:7px;margin:7px 0;
 }
-
-.admin-list{
-max-height:40vh;
-overflow:auto;
-border:1px solid var(--line);
-border-radius:9px;
+.android-grid{
+ display:grid;grid-template-columns:1fr 1fr 1.15fr;
+ gap:7px;align-items:end;
 }
-
-.admin-item{
-padding:10px;
-border-bottom:1px solid var(--line);
-display:flex;
-justify-content:space-between;
-gap:8px;
-align-items:center;
-}
-
-.admin-item small{
-display:block;
-color:var(--muted);
-margin-top:4px;
-}
-
-.mini{
-display:flex;
-gap:5px;
-}
-
-.mini button{
-padding:7px;
-border:1px solid var(--line);
-border-radius:7px;
-background:var(--bg);
-color:var(--text);
-}
-
-.price-card{
-border:1px solid var(--line);
-border-radius:10px;
-padding:11px;
-margin:10px 0;
-background:var(--bg);
-}
-
-.price-card h3{
-font-size:13px;
-margin:0 0 8px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:8px;
-}
-
-.type-options{
-display:flex;
-gap:6px;
-flex-wrap:wrap;
-}
-
+.android-grid .field input{height:36px}
+.android-grid .field label{white-space:nowrap;font-size:10px}
+.type-options{display:flex;gap:4px;flex-wrap:nowrap}
 .type-btn{
-padding:8px 10px;
-border:1px solid var(--line);
-border-radius:7px;
-background:var(--card);
-color:var(--text);
-font-weight:bold;
+ padding:7px 8px;border:1px solid var(--line);
+ border-radius:7px;background:var(--card);
+ color:var(--text);font-weight:900;font-size:11px;
 }
+.type-btn.selected{background:#16a34a;border-color:#16a34a;color:white}
+.type-btn.copy-selected{background:#0876e8;border-color:#0876e8;color:white}
 
-.type-btn.selected{
-background:var(--green);
-color:white;
-border-color:var(--green);
+/* IPHONE ROWS */
+.iphone-row{
+ display:grid;grid-template-columns:70px 1fr 1fr 30px;
+ gap:6px;align-items:end;
+ border:1px solid var(--line);background:var(--card2);
+ border-radius:9px;padding:7px;margin:6px 0;
 }
+.iphone-type{width:100%;height:35px;border:0;border-radius:7px;background:#0876e8;color:white;font-size:11px;font-weight:900}
+.iphone-row .field input{height:35px;padding:6px;font-size:12px}
+.iphone-row .field label{font-size:10px}
+.remove-row{width:29px;height:34px;border:1px solid #e34e58;background:transparent;color:#ed5962;border-radius:7px;font-size:17px}
+.iphone-type-picker{grid-column:1/-1;display:flex;gap:5px;flex-wrap:wrap}
+.add-row{width:100%;padding:9px;background:transparent;border:1px dashed #6f9dc9;color:var(--text);border-radius:9px;font-weight:900;margin-top:6px}
 
-.add-row{
-width:100%;
-padding:10px;
-border:1px dashed #8b9bb2;
-border-radius:8px;
-background:transparent;
-color:var(--text);
-font-weight:bold;
+/* ADMIN LIST */
+.toolbar{display:flex;gap:8px;margin-bottom:10px}
+.primary-btn{border:0;border-radius:9px;background:#172742;color:white;padding:10px 12px;font-weight:900}
+.admin-list{max-height:42vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.admin-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line)}
+.admin-item:last-child{border:0}
+.admin-item small{display:block;color:var(--muted);margin-top:3px}
+.admin-actions{display:flex;gap:5px}
+.admin-actions button{border:1px solid var(--line);background:var(--card2);color:var(--text);padding:7px;border-radius:7px}
+.notice{color:var(--muted);font-size:11px;margin:10px 0 0}
+
+/* LIGHT MODE */
+body.light .primary-btn{background:#172742;color:white}
+body.light .save-btn{background:#f5bd45;color:#17243b}
+body.light .price-tag,body.light .box-tag{background:#e8eef8;color:#24334c}
+body.light th{background:#e8edf5;color:#26354e}
+body.light .type-btn{color:#24334c;background:#fff}
+body.light .type-btn.selected,body.light .type-btn.copy-selected{color:white}
+body.light .iphone-type{color:white}
+
+@media(max-width:480px){
+ .top{padding:10px}
+ .logo-mark{width:42px;height:42px}
+ .logo-title{font-size:15px}
+ .logo-sub{font-size:9px}
+ .header-btn{width:39px;height:39px}
+ main{padding:0 9px}
+ .panel{padding:11px}
+ .brand-btn{padding:9px 10px;font-size:11px}
+ .backdrop{padding:4px}
+ .modal{height:97dvh;border-radius:13px}
+ .modal-head{padding:9px 12px}
+ .modal-head h2{font-size:16px}
+ .modal-body{padding:8px}
+ .modal-brand{padding:8px 9px;font-size:11px}
+ .section-box{padding:8px}
+ .android-row{padding:6px}
+ .android-grid{gap:5px}
+ .android-grid .field label{font-size:9px}
+ .android-grid .field input{height:34px;padding:6px;font-size:12px}
+ .type-btn{padding:7px 6px;font-size:10px}
+ .iphone-row{grid-template-columns:60px 1fr 1fr 27px;gap:4px;padding:5px}
+ .iphone-row .field input{font-size:11px}
+ .iphone-type{font-size:10px}
+ .remove-row{width:26px}
+ .form-footer{padding:8px}
+ .save-btn,.cancel-btn{padding:10px 12px;font-size:12px}
 }
-
-.remove{
-float:right;
-border:0;
-background:#fce9e9;
-color:#b42323;
-border-radius:6px;
-padding:5px;
-}
-
-.form-actions{
-display:flex;
-justify-content:flex-end;
-gap:8px;
-margin-top:15px;
-}
-
-.notice{
-font-size:12px;
-color:var(--muted);
-line-height:1.5;
-}
-
-body.dark{
---bg:#0c1424;
---card:#131f34;
---text:#e8edf7;
---muted:#9ba9bf;
---line:#273650;
---navy:#e7edf8;
-}
-
-body.dark .section-head h2,
-body.dark .model{color:#edf2fb}
-
-body.dark th{
-background:#1b2a43;
-color:#b9c7db;
-}
-
-body.dark td{color:#e8edf7}
-
-body.dark .brand-btn{
-background:#18263e;
-color:#dbe5f5;
-}
-
-body.dark .brand-btn.active{
-background:#e9b94e;
-color:#172033;
-}
-
-body.dark .search{
-background:#0f1a2d;
-color:white;
-}
-
-body.dark .price-tag{
-background:#253550;
-color:#dbe5f5;
-}
-
-@media(max-width:600px){
-.brand-name{font-size:17px}
-.panel{padding:12px}
-th,td{padding:10px 6px;font-size:11px}
-.grid{grid-template-columns:1fr 1fr}
+@media(max-width:350px){
+ .android-grid{grid-template-columns:1fr 1fr}
+ .android-grid .company-field{grid-column:1/-1}
 }
 </style>
 </head>
@@ -481,1023 +244,600 @@ th,td{padding:10px 6px;font-size:11px}
 <body>
 
 <header>
-<div class="top">
-<div class="logo">
-<div class="logo-mark">FT</div>
-<div>
-<div class="brand-name">FAISAL TELECOM</div>
-<div class="tagline">DISPLAY PRICE & STOCK LIST</div>
-</div>
-</div>
+ <div class="top">
+  <div class="logo">
+   <div class="logo-mark">FT</div>
+   <div>
+    <div class="logo-title">FAISAL TELECOM</div>
+    <div class="logo-sub">DISPLAY PRICE & STOCK LIST</div>
+   </div>
+  </div>
+  <div class="header-actions">
+   <button class="header-btn" id="adminBtn" title="Admin">⚙</button>
+   <button class="header-btn" id="refreshBtn" title="Refresh">↻</button>
+   <button class="header-btn" id="themeBtn" title="Theme">☾</button>
+  </div>
+ </div>
 
-<div class="actions">
-<button class="icon-btn" id="adminBtn">⚙</button>
-<button class="icon-btn" id="refreshBtn">↻</button>
-<button class="icon-btn" id="themeBtn">☾</button>
-</div>
-</div>
-
-<div class="offer">
-WELCOME TO FAISAL TELECOM • LATEST DISPLAY MODEL & PRICE LIST • UPDATED FROM GOOGLE SHEETS
-</div>
+ <div class="offer">
+  <div class="offer-track">
+   <span>WELCOME TO FAISAL TELECOM • LATEST DISPLAY MODEL & PRICE LIST • UPDATED FROM GOOGLE SHEETS •</span>
+   <span>WELCOME TO FAISAL TELECOM • LATEST DISPLAY MODEL & PRICE LIST • UPDATED FROM GOOGLE SHEETS •</span>
+  </div>
+ </div>
 </header>
 
 <main>
+ <section class="panel">
+  <div class="search-row">
+   <input class="search" id="searchInput" placeholder="মডেলের নাম লিখে সার্চ করুন...">
+   <button class="clear-btn" id="clearBtn">Clear</button>
+  </div>
+ </section>
 
-<section class="panel">
-<div class="search-row">
-<input id="searchInput" class="search"
-placeholder="মডেলের নাম লিখে সার্চ করুন...">
-<button class="clear" id="clearBtn">Clear</button>
-</div>
-</section>
+ <section class="panel">
+  <div class="panel-title">
+   <h2>ব্র্যান্ড নির্বাচন করুন</h2>
+   <span id="brandLabel">সব ব্র্যান্ড</span>
+  </div>
+  <div class="brands" id="publicBrands"></div>
+ </section>
 
-<section class="panel">
-<div class="section-head">
-<h2>ব্র্যান্ড নির্বাচন করুন</h2>
-<span id="brandLabel">সব ব্র্যান্ড</span>
-</div>
-<div class="brands" id="brandButtons"></div>
-</section>
-
-<section class="panel">
-<div class="section-head">
-<h2 id="listTitle">সকল ব্র্যান্ডের মডেল</h2>
-<span id="statusText">ডেটা লোড হচ্ছে...</span>
-</div>
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>MODEL</th>
-<th>PRICE</th>
-<th>BOX</th>
-</tr>
-</thead>
-<tbody id="productRows">
-<tr><td colspan="3">ডেটা লোড হচ্ছে...</td></tr>
-</tbody>
-</table>
-</div>
-</section>
-
+ <section class="panel">
+  <div class="panel-title">
+   <h2 id="listTitle">সকল ব্র্যান্ডের মডেল</h2>
+   <span id="statusText">ডেটা লোড হচ্ছে...</span>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>MODEL</th><th>PRICE</th><th>BOX</th></tr></thead>
+    <tbody id="productRows">
+     <tr><td colspan="3">ডেটা লোড হচ্ছে...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
 </main>
 
-<footer>
-© <span id="year"></span> FAISAL TELECOM · All Rights Reserved
-</footer>
+<footer>© <span id="year"></span> FAISAL TELECOM · All Rights Reserved</footer>
 
 <!-- ADMIN PANEL -->
-<div class="modal-backdrop" id="adminModal">
-<div class="modal">
-
-<div class="modal-head">
-<h2>⚙ Admin Panel</h2>
-<button class="close" id="closeAdmin">×</button>
+<div class="backdrop" id="adminModal">
+ <div class="modal">
+  <div class="modal-head">
+   <h2>⚙ Admin Panel</h2>
+   <button class="close" id="closeAdmin">×</button>
+  </div>
+  <div class="modal-body">
+   <div class="toolbar">
+    <button class="primary-btn" id="newBtn">＋ নতুন পণ্য যোগ করুন</button>
+    <button class="secondary-btn" id="reloadBtn">Refresh List</button>
+   </div>
+   <div class="admin-list" id="adminList"></div>
+   <p class="notice">Company নাম ওয়েবসাইটে দেখানো হবে না।</p>
+  </div>
+ </div>
 </div>
 
-<div class="toolbar">
-<button class="primary" id="newBtn">＋ নতুন পণ্য যোগ করুন</button>
-<button class="secondary" id="reloadBtn">Refresh List</button>
-</div>
+<!-- ADD / EDIT PRODUCT -->
+<div class="backdrop" id="formModal">
+ <div class="modal">
+  <div class="modal-head">
+   <h2 id="formTitle">নতুন পণ্য যোগ করুন</h2>
+   <button class="close" id="closeForm">×</button>
+  </div>
 
-<div class="admin-list" id="adminList"></div>
+  <form id="productForm" style="display:flex;flex-direction:column;flex:1;min-height:0">
+   <div class="modal-body">
 
-<p class="notice">
-Company নাম ওয়েবসাইটে দেখানো হবে না।
-</p>
+    <div class="section-box">
+     <div class="panel-title">
+      <h2>ব্র্যান্ড নির্বাচন করুন</h2>
+      <span id="selectedBrand">Samsung</span>
+     </div>
+     <div class="modal-brands" id="adminBrands"></div>
+    </div>
 
-</div>
-</div>
+    <div class="field model-field">
+     <label>মডেল (অবশ্যই লিখুন)</label>
+     <textarea id="models" placeholder="মডেলের নাম লিখুন" required></textarea>
+    </div>
 
-<!-- PRODUCT FORM -->
-<div class="modal-backdrop" id="formModal">
-<div class="modal">
+    <!-- ANDROID PRICE FORM -->
+    <div id="androidForm">
 
-<div class="modal-head">
-<h2 id="formTitle">নতুন পণ্য যোগ করুন</h2>
-<button class="close" id="closeForm">×</button>
-</div>
+     <div class="android-row">
+      <div class="android-grid">
+       <div class="field">
+        <label>Price (৳)</label>
+        <input id="p1" placeholder="Price">
+       </div>
+       <div class="field">
+        <label>Box No.</label>
+        <input id="b1" placeholder="Box No.">
+       </div>
+       <div class="field company-field">
+        <label>Company (ঐচ্ছিক)</label>
+        <input id="c1" placeholder="Company">
+       </div>
+      </div>
+     </div>
 
-<form id="productForm">
+     <div class="android-row">
+      <div class="android-grid">
+       <div class="field">
+        <label>Price (৳)</label>
+        <input id="p2" placeholder="Price">
+       </div>
+       <div class="field">
+        <label>Box No.</label>
+        <input id="b2" placeholder="Box No.">
+       </div>
+       <div class="field">
+        <label>OLED / COPY</label>
+        <div class="type-options" id="t2">
+         <button type="button" class="type-btn" data-type="OLED">OLED</button>
+         <button type="button" class="type-btn" data-type="COPY">COPY</button>
+        </div>
+       </div>
+       <div class="field company-field">
+        <label>Company (ঐচ্ছিক)</label>
+        <input id="c2" placeholder="Company">
+       </div>
+      </div>
+     </div>
 
-<div class="field">
-<label>Brand</label>
-<select id="brand"></select>
-</div>
+     <div class="android-row">
+      <div class="android-grid">
+       <div class="field">
+        <label>Price (৳)</label>
+        <input id="p3" placeholder="Price">
+       </div>
+       <div class="field">
+        <label>Box No.</label>
+        <input id="b3" placeholder="Box No.">
+       </div>
+       <div class="field">
+        <label>OLED / COPY</label>
+        <div class="type-options" id="t3">
+         <button type="button" class="type-btn" data-type="OLED">OLED</button>
+         <button type="button" class="type-btn" data-type="COPY">COPY</button>
+        </div>
+       </div>
+       <div class="field company-field">
+        <label>Company (ঐচ্ছিক)</label>
+        <input id="c3" placeholder="Company">
+       </div>
+      </div>
+     </div>
+    </div>
 
-<div class="field">
-<label>Model (কমা অথবা নতুন লাইনে একাধিক মডেল)</label>
-<textarea id="models" required placeholder="মডেলের নাম লিখুন"></textarea>
-</div>
+    <!-- IPHONE PRICE FORM -->
+    <div id="iphoneForm" style="display:none">
+     <div class="section-box">
+      <h3 class="section-title">iPhone Display Price</h3>
+      <div id="iphoneRows"></div>
+      <button type="button" class="add-row" id="addPrice">＋ আরও একটি Price যুক্ত করুন</button>
+     </div>
+    </div>
 
-<!-- ANDROID FORM -->
-<div id="androidForm">
+   </div>
 
-<div class="price-card">
-<h3>Price Row</h3>
-<div class="grid">
-
-<div class="field">
-<label>Price</label>
-<input id="p1">
-</div>
-
-<div class="field">
-<label>Box No.</label>
-<input id="b1">
-</div>
-
-<div class="field">
-<label>Company (ঐচ্ছিক)</label>
-<input id="c1">
-</div>
-
-</div>
-</div>
-
-<div class="price-card">
-<h3>Price Row</h3>
-<div class="grid">
-
-<div class="field">
-<label>Price</label>
-<input id="p2">
-</div>
-
-<div class="field">
-<label>Box No.</label>
-<input id="b2">
-</div>
-
-<div class="field">
-<label>OLED / COPY</label>
-<div class="type-options" id="t2">
-<button type="button" class="type-btn" data-type="OLED">OLED</button>
-<button type="button" class="type-btn" data-type="COPY">COPY</button>
-</div>
-</div>
-
-<div class="field">
-<label>Company (ঐচ্ছিক)</label>
-<input id="c2">
-</div>
-
-</div>
-</div>
-
-<div class="price-card">
-<h3>Price Row</h3>
-<div class="grid">
-
-<div class="field">
-<label>Price</label>
-<input id="p3">
-</div>
-
-<div class="field">
-<label>Box No.</label>
-<input id="b3">
-</div>
-
-<div class="field">
-<label>OLED / COPY</label>
-<div class="type-options" id="t3">
-<button type="button" class="type-btn" data-type="OLED">OLED</button>
-<button type="button" class="type-btn" data-type="COPY">COPY</button>
-</div>
-</div>
-
-<div class="field">
-<label>Company (ঐচ্ছিক)</label>
-<input id="c3">
-</div>
-
-</div>
-</div>
-
-</div>
-
-<!-- IPHONE FORM -->
-<div id="iphoneForm" style="display:none">
-
-<div id="iphoneRows"></div>
-
-<button type="button" class="add-row" id="addPrice">
-＋ Add More Price
-</button>
-
-</div>
-
-<div class="form-actions">
-<button type="button" class="secondary" id="cancel">Cancel</button>
-<button class="primary" id="save">Save Product</button>
-</div>
-
-</form>
-</div>
+   <!-- THIS FOOTER STAYS VISIBLE -->
+   <div class="form-footer">
+    <button type="button" class="cancel-btn" id="cancel">বাতিল</button>
+    <button type="submit" class="save-btn" id="save">পণ্য সংরক্ষণ করুন</button>
+   </div>
+  </form>
+ </div>
 </div>
 
 <script>
+const API_URL="https://script.google.com/macros/s/AKfycby7JjNCgKhYFihE9qDZZprwXsg3Pg5Xmg5wd7Ic4Yjdq7KXM9cDxJHJ2ikNtJkQTMhT/exec";
 
-// ======================================
-// API CONNECTION
-// ======================================
-
-const API_URL =
-"https://script.google.com/macros/s/AKfycby7JjNCgKhYFihE9qDZZprwXsg3Pg5Xmg5wd7Ic4Yjdq7KXM9cDxJHJ2ikNtJkQTMhT/exec";
-
-const BRANDS = [
-"Samsung",
-"Redmi / POCO / Xiaomi",
-"Vivo",
-"Oppo / Realme",
-"OnePlus",
-"Huawei",
-"Tecno / Infinix",
-"Honor",
-"Google Pixel",
-"Motorola",
-"Nokia",
-"Symphony / Benco / itel",
-"Walton",
-"iPhone"
+const BRANDS=[
+ "Samsung","Redmi / POCO / Xiaomi","Vivo","Oppo / Realme",
+ "OnePlus","Huawei","Tecno / Infinix","Honor","Google Pixel",
+ "Motorola","Nokia","Symphony / Benco / itel","Walton","iPhone"
 ];
+const IPHONE_TYPES=["COPY","GX","KBS","DD","KAIKO"];
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
+let products=[];
+let activeBrand="ALL";
+let selectedAdminBrand="Samsung";
+let editId=null,editBrand=null;
+let androidTypes={2:"",3:""};
+let iphoneRows=[];
 
-let products = [];
-let active = "ALL";
-let editId = null;
-let editBrand = null;
-let types = {2:"",3:""};
-let iphone = [];
-
-const defaults = ["COPY","GX","KBS","DD","KAIKO"];
-
-
-// ======================================
-// HTML ESCAPE
-// ======================================
-
-function esc(s){
-return String(s ?? "").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-
-// ======================================
-// PRODUCT PRICE DATA
-// ======================================
-
-function rowsOf(p){
-
-if(p.priceData && Array.isArray(p.priceData.rows)){
-return p.priceData.rows;
+function getPriceRows(p){
+ if(p.priceData&&Array.isArray(p.priceData.rows))return p.priceData.rows;
+ if(Array.isArray(p.priceData))return p.priceData;
+ const rows=[];
+ if(p.price)rows.push({price:p.price,box:p.box,type:"PRICE",company:""});
+ if(p.oledPrice)rows.push({price:p.oledPrice,box:p.oledStock,type:"OLED",company:""});
+ if(p.copyPrice)rows.push({price:p.copyPrice,box:p.copyStock,type:"COPY",company:""});
+ return rows;
 }
 
-let a = [];
-
-if(p.price){
-a.push({
-price:p.price,
-box:p.box,
-type:"PRICE"
-});
+/* PUBLIC BRAND BUTTONS */
+function renderPublicBrands(){
+ const el=$("publicBrands");
+ el.innerHTML="";
+ [{name:"সব ব্র্যান্ড",key:"ALL"},...BRANDS.map(n=>({name:n,key:n}))].forEach(item=>{
+  const b=document.createElement("button");
+  b.className="brand-btn"+(activeBrand===item.key?" active":"");
+  b.textContent=item.name;
+  b.onclick=()=>{
+   activeBrand=item.key;
+   renderPublicBrands();
+   renderProducts();
+  };
+  el.appendChild(b);
+ });
 }
 
-if(p.oledPrice){
-a.push({
-price:p.oledPrice,
-box:p.box,
-type:"OLED"
-});
+/* ADMIN BRAND BUTTONS */
+function renderAdminBrands(){
+ const el=$("adminBrands");
+ el.innerHTML="";
+ BRANDS.forEach(name=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="modal-brand"+(selectedAdminBrand===name?" active":"");
+  b.textContent=name;
+  b.onclick=()=>{
+   if(editId&&name!==editBrand){
+    alert("Edit করার সময় Brand পরিবর্তন করা যাবে না।");
+    return;
+   }
+   selectedAdminBrand=name;
+   renderAdminBrands();
+   switchFormMode();
+  };
+  el.appendChild(b);
+ });
+ $("selectedBrand").textContent=selectedAdminBrand;
 }
 
-if(p.copyPrice){
-a.push({
-price:p.copyPrice,
-box:p.box,
-type:"COPY"
-});
+/* PUBLIC TABLE */
+function renderProducts(){
+ const q=$("searchInput").value.toLowerCase().trim();
+ const list=products.filter(p=>{
+  const brandOK=activeBrand==="ALL"||p.brand===activeBrand;
+  const searchOK=(String(p.models)+" "+String(p.brand)).toLowerCase().includes(q);
+  return brandOK&&searchOK;
+ });
+
+ $("brandLabel").textContent=activeBrand==="ALL"?"সব ব্র্যান্ড":activeBrand;
+ $("listTitle").textContent=activeBrand==="ALL"?"সকল ব্র্যান্ডের মডেল":activeBrand+" মডেল";
+
+ if(!list.length){
+  $("productRows").innerHTML='<tr><td colspan="3" style="text-align:center;padding:25px">কোনো মডেল পাওয়া যায়নি</td></tr>';
+  return;
+ }
+
+ $("productRows").innerHTML=list.map(p=>{
+  const rows=getPriceRows(p).filter(r=>String(r.price||"").trim());
+  return `<tr>
+   <td><div class="model-name">${esc(p.models)}</div><div class="model-brand">${esc(p.brand)}</div></td>
+   <td>${rows.length?rows.map(r=>`<span class="price-line"><span class="price-tag">${esc(r.type||"PRICE")}</span><b>${esc(r.price)}</b></span>`).join(""):"দাম জানতে যোগাযোগ করুন"}</td>
+   <td>${rows.some(r=>r.box)?rows.filter(r=>r.box).map(r=>`<span class="box-tag">${esc(r.box)}</span>`).join(""):"—"}</td>
+  </tr>`;
+ }).join("");
 }
 
-return a;
+/* LOAD PRODUCTS */
+async function loadProducts(){
+ $("statusText").textContent="ডেটা লোড হচ্ছে...";
+ try{
+  const response=await fetch(API_URL+"?action=list&_="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("Server response "+response.status);
+  const data=await response.json();
+  if(!data.success)throw new Error(data.message||"API Error");
+  products=data.products||[];
+  $("statusText").textContent="মোট "+products.length+"টি মডেল";
+  renderProducts();
+ }catch(error){
+  $("statusText").textContent="ডেটা লোড হয়নি";
+  $("productRows").innerHTML=`<tr><td colspan="3">${esc(error.message)}</td></tr>`;
+ }
 }
 
-
-// ======================================
-// RENDER WEBSITE PRODUCTS
-// ======================================
-
-function render(){
-
-let q = $("searchInput").value.toLowerCase().trim();
-
-let a = products.filter(p =>
-(active === "ALL" || p.brand === active) &&
-(`${p.models} ${p.brand}`).toLowerCase().includes(q)
-);
-
-$("brandLabel").textContent =
-active === "ALL" ? "সব ব্র্যান্ড" : active;
-
-$("listTitle").textContent =
-active === "ALL" ? "সকল ব্র্যান্ডের মডেল" : active+" মডেল";
-
-$("productRows").innerHTML = a.length ? a.map(p=>{
-
-let r = rowsOf(p).filter(x=>x.price);
-
-let bs = [...new Set(
-r.map(x=>x.box).filter(Boolean)
-)];
-
-return `
-<tr>
-<td>
-<b class="model">${esc(p.models)}</b>
-<div style="font-size:10px;color:var(--muted)">
-${esc(p.brand)}
-</div>
-</td>
-
-<td>
-${r.length ? r.map(x=>`
-<span class="price-line">
-<span class="price-tag">${esc(x.type || "PRICE")}</span>
-<b>${esc(x.price)}</b>
-</span>
-`).join("") : "দাম জানতে যোগাযোগ করুন"}
-</td>
-
-<td>
-${bs.length ? bs.map(x=>
-`<span class="pill">${esc(x)}</span>`
-).join("") : "—"}
-</td>
-</tr>
-`;
-
-}).join("") : `
-<tr>
-<td colspan="3" style="text-align:center;padding:25px">
-কোনো মডেল পাওয়া যায়নি
-</td>
-</tr>
-`;
-
+/* ANDROID TYPE SELECT */
+function selectAndroidType(row,type){
+ androidTypes[row]=androidTypes[row]===type?"":type;
+ $("t"+row).querySelectorAll("[data-type]").forEach(b=>{
+  b.classList.remove("selected","copy-selected");
+  if(b.dataset.type===androidTypes[row]){
+   b.classList.add(type==="COPY"?"copy-selected":"selected");
+  }
+ });
 }
-
-
-// ======================================
-// BRAND BUTTONS
-// ======================================
-
-function makeBrands(){
-
-let el = $("brandButtons");
-
-el.innerHTML = "";
-
-[
-{name:"সব ব্র্যান্ড",key:"ALL"},
-...BRANDS.map(x=>({name:x,key:x}))
-].forEach(x=>{
-
-let b = document.createElement("button");
-
-b.className =
-"brand-btn" + (active === x.key ? " active" : "");
-
-b.textContent = x.name;
-
-b.onclick = ()=>{
-active = x.key;
-makeBrands();
-render();
-};
-
-el.appendChild(b);
-
+[2,3].forEach(n=>{
+ $("t"+n).addEventListener("click",e=>{
+  const b=e.target.closest("[data-type]");
+  if(b)selectAndroidType(n,b.dataset.type);
+ });
 });
 
-$("brand").innerHTML = BRANDS.map(x=>
-`<option>${esc(x)}</option>`
-).join("");
+/* IPHONE PRICE ROWS */
+function createIphoneRow(data={}){
+ const row={
+  price:data.price||"",
+  box:data.box||"",
+  type:IPHONE_TYPES.includes(data.type)?data.type:"",
+  customType:data.type&&!IPHONE_TYPES.includes(data.type)?data.type:(data.customType||"")
+ };
+ iphoneRows.push(row);
+ const index=iphoneRows.length-1;
+ const el=document.createElement("div");
+ el.className="iphone-row";
 
+ el.innerHTML=`
+  <div><button type="button" class="iphone-type" data-type-label>TYPE</button></div>
+  <div class="field"><label>Price (৳)</label><input data-field="price" value="${esc(row.price)}" placeholder="Price"></div>
+  <div class="field"><label>Box No.</label><input data-field="box" value="${esc(row.box)}" placeholder="Box"></div>
+  <button type="button" class="remove-row">×</button>
+  <div class="iphone-type-picker">
+   ${IPHONE_TYPES.map(t=>`<button type="button" class="type-btn ${row.type===t?"selected":""}" data-standard="${t}">${t}</button>`).join("")}
+   <input data-field="customType" value="${esc(row.customType)}" placeholder="Custom Type" style="width:115px">
+  </div>
+ `;
+
+ $("iphoneRows").appendChild(el);
+
+ el.querySelectorAll("[data-field]").forEach(input=>{
+  input.addEventListener("input",()=>{
+   iphoneRows[index][input.dataset.field]=input.value;
+   updateIphoneLabel(el,index);
+  });
+ });
+
+ el.querySelectorAll("[data-standard]").forEach(btn=>{
+  btn.onclick=()=>{
+   const t=btn.dataset.standard;
+   iphoneRows[index].type=iphoneRows[index].type===t?"":t;
+   iphoneRows[index].customType="";
+   el.querySelector('[data-field="customType"]').value="";
+   el.querySelectorAll("[data-standard]").forEach(b=>
+    b.classList.toggle("selected",b.dataset.standard===iphoneRows[index].type)
+   );
+   updateIphoneLabel(el,index);
+  };
+ });
+
+ el.querySelector(".remove-row").onclick=()=>{
+  iphoneRows.splice(index,1);
+  rebuildIphoneRows();
+ };
+ updateIphoneLabel(el,index);
 }
 
-
-// ======================================
-// LOAD PRODUCTS FROM GOOGLE SHEETS
-// ======================================
-
-async function load(){
-
-try{
-
-$("statusText").textContent = "ডেটা লোড হচ্ছে...";
-
-let r = await fetch(
-API_URL + "?action=list&v=" + Date.now(),
-{cache:"no-store"}
-);
-
-if(!r.ok){
-throw new Error("API response error: "+r.status);
+function updateIphoneLabel(el,index){
+ const r=iphoneRows[index];
+ const name=String(r.customType||"").trim()||r.type||"TYPE";
+ const b=el.querySelector("[data-type-label]");
+ b.textContent=name;
+ b.className="iphone-type "+name.toLowerCase().replace(/[^a-z0-9]/g,"");
 }
 
-let d = await r.json();
-
-if(!d.success){
-throw new Error(d.message || "API error");
+function rebuildIphoneRows(){
+ const old=iphoneRows.slice();
+ iphoneRows=[];
+ $("iphoneRows").innerHTML="";
+ old.forEach(r=>createIphoneRow(r));
 }
 
-products = d.products || [];
-
-$("statusText").textContent =
-"মোট "+products.length+"টি পণ্য";
-
-render();
-
-}catch(e){
-
-$("statusText").textContent = "ডেটা লোড হয়নি";
-
-$("productRows").innerHTML = `
-<tr>
-<td colspan="3">${esc(e.message)}</td>
-</tr>
-`;
-
+function switchFormMode(){
+ const iphone=selectedAdminBrand==="iPhone";
+ $("androidForm").style.display=iphone?"none":"block";
+ $("iphoneForm").style.display=iphone?"block":"none";
+ if(iphone&&iphoneRows.length===0)createIphoneRow();
 }
 
+/* RESET FORM */
+function resetForm(){
+ $("models").value="";
+ ["p1","b1","c1","p2","b2","c2","p3","b3","c3"].forEach(id=>$(id).value="");
+ androidTypes={2:"",3:""};
+ [2,3].forEach(n=>$("t"+n).querySelectorAll("[data-type]").forEach(b=>b.classList.remove("selected","copy-selected")));
+ iphoneRows=[];
+ $("iphoneRows").innerHTML="";
 }
 
+/* OPEN FORM */
+function openForm(product=null){
+ resetForm();
+ editId=product?product.id:null;
+ editBrand=product?product.brand:null;
+ selectedAdminBrand=product?product.brand:"Samsung";
+ $("formTitle").textContent=product?"পণ্য Edit করুন":"নতুন পণ্য যোগ করুন";
+ renderAdminBrands();
 
-// ======================================
-// ANDROID / IPHONE FORM SWITCH
-// ======================================
+ if(product){
+  $("models").value=product.models||"";
+  const rows=getPriceRows(product);
 
-function mode(){
+  if(product.brand==="iPhone"){
+   rows.forEach(r=>createIphoneRow(r));
+   if(!rows.length)createIphoneRow();
+  }else{
+   [1,2,3].forEach(n=>{
+    const r=rows[n-1]||{};
+    $("p"+n).value=r.price||"";
+    $("b"+n).value=r.box||"";
+    $("c"+n).value=r.company||"";
+    if(n>1){
+     androidTypes[n]=r.type||"";
+     $("t"+n).querySelectorAll("[data-type]").forEach(b=>{
+      if(b.dataset.type===r.type)b.classList.add(r.type==="COPY"?"copy-selected":"selected");
+     });
+    }
+   });
+  }
+ }
 
-let ip = $("brand").value === "iPhone";
-
-$("iphoneForm").style.display = ip ? "block" : "none";
-
-$("androidForm").style.display = ip ? "none" : "block";
-
-// Automatically create first iPhone price row
-if(ip && $("iphoneRows").children.length === 0){
-addIphone();
+ switchFormMode();
+ $("formModal").classList.add("show");
+ $("formModal").querySelector(".modal-body").scrollTop=0;
 }
-
-}
-
-$("brand").onchange = mode;
-
-
-// ======================================
-// ANDROID OLED / COPY SELECTION
-// ======================================
-
-function setType(id,v){
-
-$(id).querySelectorAll("[data-type]").forEach(b=>
-b.classList.toggle("selected",b.dataset.type === v)
-);
-
-}
-
-["t2","t3"].forEach(id=>{
-
-$(id).onclick = e=>{
-
-let b = e.target.closest("[data-type]");
-
-if(!b)return;
-
-let n = id === "t2" ? 2 : 3;
-
-types[n] =
-types[n] === b.dataset.type ? "" : b.dataset.type;
-
-setType(id,types[n]);
-
-};
-
-});
-
-
-// ======================================
-// IPHONE PRICE ROW
-// ======================================
-
-function addIphone(r={}){
-
-let n = iphone.length;
-
-iphone.push({...r});
-
-let d = document.createElement("div");
-
-d.className = "price-card";
-
-d.innerHTML = `
-<h3>
-Price Row
-<button type="button" class="remove" data-remove>
-Remove
-</button>
-</h3>
-
-<div class="grid">
-
-<div class="field">
-<label>Price</label>
-<input data-f="price" value="${esc(r.price||"")}">
-</div>
-
-<div class="field">
-<label>Box No.</label>
-<input data-f="box" value="${esc(r.box||"")}">
-</div>
-
-<div class="field" style="grid-column:1/-1">
-
-<label>Display Type</label>
-
-<div class="type-options">
-
-${defaults.map(t=>`
-<button type="button"
-class="type-btn ${r.type===t?"selected":""}"
-data-t="${t}">
-${t}
-</button>
-`).join("")}
-
-<button type="button" class="type-btn" data-more>
-＋ Add More
-</button>
-
-</div>
-
-<input
-data-f="customType"
-placeholder="নতুন Display Type লিখুন"
-value="${esc(r.customType||"")}"
-style="margin-top:7px;${r.customType?"":"display:none"}"
->
-
-</div>
-</div>
-`;
-
-$("iphoneRows").appendChild(d);
-
-
-// Input update
-
-d.querySelectorAll("[data-f]").forEach(i=>{
-
-i.oninput = ()=>{
-iphone[n][i.dataset.f] = i.value;
-};
-
-});
-
-
-// Remove row
-
-d.querySelector("[data-remove]").onclick = ()=>{
-
-iphone.splice(n,1);
-
-rebuildIphone();
-
-};
-
-
-// Standard display types
-
-d.querySelectorAll("[data-t]").forEach(b=>{
-
-b.onclick = ()=>{
-
-iphone[n].type =
-iphone[n].type === b.dataset.t ? "" : b.dataset.t;
-
-d.querySelectorAll("[data-t]").forEach(x=>
-x.classList.toggle(
-"selected",
-x.dataset.t === iphone[n].type
-)
-);
-
-};
-
-});
-
-
-// Custom type
-
-d.querySelector("[data-more]").onclick = ()=>{
-
-let i = d.querySelector('[data-f="customType"]');
-
-i.style.display = "block";
-
-i.focus();
-
-};
-
-}
-
-
-// ======================================
-// REBUILD IPHONE ROWS
-// ======================================
-
-function rebuildIphone(){
-
-let old = iphone.slice();
-
-iphone = [];
-
-$("iphoneRows").innerHTML = "";
-
-old.forEach(addIphone);
-
-}
-
-
-// ======================================
-// OPEN PRODUCT FORM
-// ======================================
-
-function openForm(p){
-
-editId = p?.id || null;
-
-editBrand = p?.brand || null;
-
-$("formTitle").textContent =
-p ? "পণ্য Edit করুন" : "নতুন পণ্য যোগ করুন";
-
-$("brand").value = p?.brand || BRANDS[0];
-
-$("models").value = p?.models || "";
-
-[
-"p1","b1","c1",
-"p2","b2","c2",
-"p3","b3","c3"
-].forEach(x=>{
-$(x).value = "";
-});
-
-types = {2:"",3:""};
-
-setType("t2","");
-setType("t3","");
-
-iphone = [];
-
-$("iphoneRows").innerHTML = "";
-
-if(p){
-
-let rs = rowsOf(p);
-
-if(p.brand === "iPhone"){
-
-rs.forEach(addIphone);
-
-if(rs.length === 0){
-addIphone();
-}
-
-}else{
-
-[1,2,3].forEach(n=>{
-
-let r = rs[n-1] || {};
-
-$("p"+n).value = r.price || "";
-
-$("b"+n).value = r.box || "";
-
-$("c"+n).value = r.company || "";
-
-if(n > 1){
-
-types[n] = r.type || "";
-
-setType("t"+n,types[n]);
-
-}
-
-});
-
-}
-
-}
-
-mode();
-
-$("formModal").classList.add("show");
-
-}
-
-
-// ======================================
-// CLOSE FORM
-// ======================================
 
 function closeForm(){
-
-$("formModal").classList.remove("show");
-
-editId = null;
-
-editBrand = null;
-
+ $("formModal").classList.remove("show");
+ editId=null;
+ editBrand=null;
 }
 
+/* ADMIN */
+function openAdmin(){
+ $("adminModal").classList.add("show");
+ renderAdminList();
+}
+function renderAdminList(){
+ const el=$("adminList");
+ if(!products.length){
+  el.innerHTML='<div style="padding:18px;text-align:center">কোনো পণ্য নেই</div>';
+  return;
+ }
+ el.innerHTML=products.map((p,i)=>`
+  <div class="admin-item">
+   <div><b>${esc(p.models)}</b><small>${esc(p.brand)}</small></div>
+   <div class="admin-actions"><button data-edit="${i}">Edit</button><button data-delete="${i}">Delete</button></div>
+  </div>
+ `).join("");
 
-// ======================================
-// ADMIN PANEL
-// ======================================
-
-function admin(){
-
-$("adminModal").classList.add("show");
-
-let el = $("adminList");
-
-el.innerHTML = products.map((p,i)=>`
-
-<div class="admin-item">
-
-<div>
-<b>${esc(p.models)}</b>
-<small>${esc(p.brand)}</small>
-</div>
-
-<div class="mini">
-<button data-e="${i}">Edit</button>
-<button data-d="${i}">Delete</button>
-</div>
-
-</div>
-
-`).join("") || "কোনো পণ্য নেই";
-
-
-el.querySelectorAll("[data-e]").forEach(b=>
-b.onclick = ()=>openForm(products[+b.dataset.e])
-);
-
-el.querySelectorAll("[data-d]").forEach(b=>
-b.onclick = ()=>del(products[+b.dataset.d])
-);
-
+ el.querySelectorAll("[data-edit]").forEach(b=>{
+  b.onclick=()=>openForm(products[Number(b.dataset.edit)]);
+ });
+ el.querySelectorAll("[data-delete]").forEach(b=>{
+  b.onclick=()=>deleteProduct(products[Number(b.dataset.delete)]);
+ });
 }
 
-
-// ======================================
-// SEND DATA TO GOOGLE APPS SCRIPT
-// ======================================
-
-async function send(x){
-
-let r = await fetch(API_URL,{
-method:"POST",
-headers:{
-"Content-Type":"text/plain;charset=utf-8"
-},
-body:JSON.stringify(x)
-});
-
-let d = await r.json();
-
-if(!d.success){
-throw new Error(d.message || "Request failed");
+/* API POST */
+async function sendData(data){
+ const response=await fetch(API_URL,{
+  method:"POST",
+  headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify(data)
+ });
+ if(!response.ok)throw new Error("Server response "+response.status);
+ const result=await response.json();
+ if(!result.success)throw new Error(result.message||"Save failed");
+ return result;
 }
 
-return d;
+/* COLLECT PRICE DATA */
+function collectRows(){
+ if(selectedAdminBrand==="iPhone"){
+  return iphoneRows.map(r=>({
+   price:String(r.price||"").trim(),
+   box:String(r.box||"").trim(),
+   type:String(r.customType||"").trim()||r.type||"",
+   company:""
+  })).filter(r=>r.price);
+ }
 
+ return [1,2,3].map(n=>({
+  price:$("p"+n).value.trim(),
+  box:$("b"+n).value.trim(),
+  type:n===1?"PRICE":androidTypes[n],
+  company:$("c"+n).value.trim()
+ })).filter(r=>r.price);
 }
 
+/* SAVE PRODUCT */
+$("productForm").onsubmit=async e=>{
+ e.preventDefault();
+ const models=$("models").value.trim();
+ if(!models){alert("মডেলের নাম লিখুন।");return;}
 
-// ======================================
-// SAVE PRODUCT
-// ======================================
+ const rows=collectRows();
+ if(!rows.length){alert("অন্তত একটি Price লিখুন।");return;}
+ if(editId&&selectedAdminBrand!==editBrand){
+  alert("Edit করার সময় Brand পরিবর্তন করা যাবে না।");
+  return;
+ }
 
-$("productForm").onsubmit = async e=>{
+ const payload={
+  action:editId?"update":"add",
+  id:editId,
+  brand:selectedAdminBrand,
+  mode:selectedAdminBrand==="iPhone"?"iphone":"android",
+  models:models,
+  rows:rows
+ };
 
-e.preventDefault();
-
-let brand = $("brand").value;
-
-let rs = brand === "iPhone"
-
-? iphone.map(x=>({
-
-price:x.price || "",
-
-box:x.box || "",
-
-type:(x.customType || "").trim() || x.type || "",
-
-company:""
-
-}))
-
-: [1,2,3].map(n=>({
-
-price:$("p"+n).value.trim(),
-
-box:$("b"+n).value.trim(),
-
-type:n === 1 ? "PRICE" : types[n],
-
-company:$("c"+n).value.trim()
-
-}));
-
-if(!rs.some(x=>x.price)){
-
-alert("অন্তত একটি Price লিখুন।");
-
-return;
-
-}
-
-let d = {
-
-action:editId ? "update" : "add",
-
-id:editId,
-
-brand:brand,
-
-mode:brand === "iPhone" ? "iphone" : "android",
-
-models:$("models").value.trim(),
-
-rows:rs
-
+ try{
+  $("save").disabled=true;
+  $("save").textContent="সংরক্ষণ হচ্ছে...";
+  await sendData(payload);
+  closeForm();
+  await loadProducts();
+  if($("adminModal").classList.contains("show"))renderAdminList();
+  alert("পণ্য সফলভাবে সংরক্ষণ হয়েছে।");
+ }catch(error){
+  alert("সমস্যা হয়েছে: "+error.message);
+ }finally{
+  $("save").disabled=false;
+  $("save").textContent="পণ্য সংরক্ষণ করুন";
+ }
 };
 
-if(editId && brand !== editBrand){
-
-alert("Edit করার সময় Brand পরিবর্তন করা যাবে না।");
-
-return;
-
+/* DELETE */
+async function deleteProduct(product){
+ if(!confirm(product.models+" মুছে ফেলবেন?"))return;
+ try{
+  await sendData({action:"delete",id:product.id,brand:product.brand});
+  await loadProducts();
+  renderAdminList();
+ }catch(error){
+  alert(error.message);
+ }
 }
 
-try{
+/* BUTTON EVENTS */
+$("adminBtn").onclick=openAdmin;
+$("closeAdmin").onclick=()=>$("adminModal").classList.remove("show");
+$("newBtn").onclick=()=>openForm();
+$("closeForm").onclick=closeForm;
+$("cancel").onclick=closeForm;
+$("addPrice").onclick=()=>createIphoneRow();
+$("reloadBtn").onclick=async()=>{await loadProducts();renderAdminList();};
+$("refreshBtn").onclick=loadProducts;
+$("searchInput").oninput=renderProducts;
 
-$("save").disabled = true;
-
-await send(d);
-
-alert("পণ্য সংরক্ষণ হয়েছে");
-
-closeForm();
-
-await load();
-
-admin();
-
-}catch(e){
-
-alert("Error: "+e.message);
-
-}finally{
-
-$("save").disabled = false;
-
-}
-
+$("clearBtn").onclick=()=>{
+ $("searchInput").value="";
+ activeBrand="ALL";
+ renderPublicBrands();
+ renderProducts();
 };
 
-
-// ======================================
-// DELETE PRODUCT
-// ======================================
-
-async function del(p){
-
-if(!confirm(p.models+" মুছে ফেলবেন?"))return;
-
-try{
-
-await send({
-
-action:"delete",
-
-id:p.id,
-
-brand:p.brand
-
-});
-
-await load();
-
-admin();
-
-}catch(e){
-
-alert(e.message);
-
+/* THEME */
+function setTheme(){
+ const light=localStorage.getItem("ft-theme")==="light";
+ document.body.classList.toggle("light",light);
+ $("themeBtn").textContent=light?"☀":"☾";
 }
-
-}
-
-
-// ======================================
-// BUTTON EVENTS
-// ======================================
-
-$("adminBtn").onclick = admin;
-
-$("closeAdmin").onclick = ()=>
-$("adminModal").classList.remove("show");
-
-$("newBtn").onclick = ()=>openForm(null);
-
-$("reloadBtn").onclick = async()=>{
-await load();
-admin();
+$("themeBtn").onclick=()=>{
+ const light=!document.body.classList.contains("light");
+ localStorage.setItem("ft-theme",light?"light":"dark");
+ setTheme();
 };
 
-$("closeForm").onclick = closeForm;
-
-$("cancel").onclick = closeForm;
-
-$("addPrice").onclick = ()=>addIphone();
-
-$("searchInput").oninput = render;
-
-$("clearBtn").onclick = ()=>{
-
-$("searchInput").value = "";
-
-active = "ALL";
-
-makeBrands();
-
-render();
-
-};
-
-$("refreshBtn").onclick = load;
-
-
-// ======================================
-// DARK MODE
-// ======================================
-
-$("themeBtn").onclick = ()=>{
-
-document.body.classList.toggle("dark");
-
-localStorage.setItem(
-"ft-dark",
-document.body.classList.contains("dark") ? "1" : "0"
-);
-
-};
-
-if(localStorage.getItem("ft-dark") === "1"){
-
-document.body.classList.add("dark");
-
-}
-
-
-// ======================================
-// START WEBSITE
-// ======================================
-
-$("year").textContent = new Date().getFullYear();
-
-makeBrands();
-
-load();
-
+/* START */
+$("year").textContent=new Date().getFullYear();
+setTheme();
+renderPublicBrands();
+loadProducts();
 </script>
-
 </body>
-</html>
+  </html>
